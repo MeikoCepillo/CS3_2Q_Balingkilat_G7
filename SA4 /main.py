@@ -14,7 +14,7 @@ while True:
     print("5. Exit DACM")
     print("="*72)
   
-    action = input("Please input an action: ")
+    action = input("Please input an action: ").strip()
 
     if action == "1":
         print("\n--- Add Student ---")
@@ -38,14 +38,14 @@ while True:
             attendance_stat = input("Enter attendance status (Present/Absent): ").strip().capitalize()
 
         student = Student(name, grade_section, class_no, attendance_stat, student_id)
-        if students.add(student):
+        if dacm.add(student):
             print("Student record saved successfully.\n")
 
 
     elif action == "2":
         print("\n--- Get Student ---")
         student_id = input("Enter the student ID to search: ").strip()
-        student = students.getByID(student_id)
+        student = dacm.getByID(student_id)
 
         if student is not None:
             print(student)
@@ -55,7 +55,7 @@ while True:
             
     elif action == "3":
         print("\n--- Get All Students ---")
-        all_students = students.getAll()
+        all_students = dacm.getAll()
 
         if all_students:
             for student in all_students:
@@ -68,7 +68,7 @@ while True:
         print("\n--- Remove Student ---")
         student_id = input("Enter the student ID to remove: ").strip()
 
-        if students.removeByID(student_id):
+        if dacm.removeByID(student_id):
             print("Student record successfully removed.\n")
         else:
             print("Student record not found. Nothing was removed.\n")
