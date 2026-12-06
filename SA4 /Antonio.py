@@ -1,12 +1,11 @@
 class Student:
-    def __init__(self, name: str, grade_section: str, class_no: int, attendance_stat: str, student_id: str, attendance_records = {}):
+    def __init__(self, name: str, grade_section: str, class_no: int, attendance_stat: str, student_id: str):
         self.name = name
         self.grade_section = grade_section
         self.class_no = class_no
         self.attendance_stat = attendance_stat
         self.student_id = student_id
-        self.attendance_records = attendance_records
-
+        self.attendance_records = {}
 
     def markAttendance(self, attendance_date: str, stat: str):
         self.attendance_records[attendance_date] = stat
