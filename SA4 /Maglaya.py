@@ -5,12 +5,17 @@ class Attendance:
         self.attendance = []
 
     def add(self,student):
+        if self.getByID(student.student_id) is not None:
+            print("ERROR: Student ID Already exists/nStudent's attendance is recorded")
+            return False
+            
         self.attendance.append(student)
         print("\nStudent successfully added\n")
+        return True
 
-    def getByTitle(self,name):
+    def getByID(self,student_id):
         for student in self.attendance:
-            if student.name.lower() == name.lower():
+            if student.student_id == student_id:
                 return student
         return None
 
@@ -18,12 +23,18 @@ class Attendance:
         print("PSHS-CLCCFZ Attendance Checking")
         return self.attendance
 
-    def removeByTitle(self,name):
+    def removeByID(self,student_id):
+        student = self.getByID(student_id)
         for i, student in enumerate(self.attendance):
-            if student.name.lower() == name.lower():
-                del self.attendance[i]
+            if student.student_id == student_id:
+                del self.attendance[student]
                 return True
         return False
+        
+        if student is not None:
+            self.attendance.remove(student)
+            return True
+        return False
 
-    def count():
+    def count(self):
         return f"Student count: {len(self.attendance)}"
