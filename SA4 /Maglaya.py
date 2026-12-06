@@ -6,7 +6,7 @@ class Attendance:
 
     def add(self,student):
         if self.getByID(student.student_id) is not None:
-            print("ERROR: Student ID Already exists/nStudent's attendance is recorded")
+            print("ERROR: Student ID Already exists\nStudent's attendance is recorded")
             return False
             
         self.attendance.append(student)
@@ -24,12 +24,13 @@ class Attendance:
         return self.attendance
 
     def removeByID(self,student_id):
-        student = self.getByID(student_id)
-        for i, student in enumerate(self.attendance):
-            if student.student_id == student_id:
-                del self.attendance[student]
-                return True
-        return False
+       student = self.getByID(student_id)
+
+    if student is not None:
+        self.attendance.remove(student)
+        return True
+
+    return False
         
         if student is not None:
             self.attendance.remove(student)
