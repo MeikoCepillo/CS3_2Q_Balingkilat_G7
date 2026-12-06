@@ -1,11 +1,12 @@
 #Maglaya.py
 class Attendance:
-    def __init__(self,name="Balingkilat Attendance"):
+    def __init__(self,name="PSHS- CLCCFZ Attendance"):
         self.name = name
         self.attendance = []
 
     def add(self,student):
         self.attendance.append(student)
+        print("\nStudent successfully added\n")
 
     def getByTitle(self,name):
         for student in self.attendance:
@@ -14,6 +15,7 @@ class Attendance:
         return None
 
     def getAll(self):
+        print("PSHS-CLCCFZ Attendance Checking")
         return self.attendance
 
     def removeByTitle(self,name):
@@ -24,4 +26,4 @@ class Attendance:
         return False
 
     def count():
-        return len(self.attendance)
+        return f"Student count: {len(self.attendance)}"
