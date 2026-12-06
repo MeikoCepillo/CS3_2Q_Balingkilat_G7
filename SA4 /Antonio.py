@@ -5,14 +5,12 @@ class Student:
         self.class_no = class_no
         self.attendance_stat = attendance_stat
         self.student_id = student_id
-        self.attendance_records = {}
 
-    def markAttendance(self, attendance_date: str, stat: str):
-        self.attendance_records[attendance_date] = stat
+    def markAttendance(self, stat: str):
         self.attendance_stat = stat
 
-    def getAttendance(self, attendance_date: str):
-        return self.attendance_records.get(attendance_date, "Not Marked")
+    def getAttendance(self):
+        return self.attendance_stat
 
     def __str__(self):
          return f"{self.class_no} - {self.name} ({self.grade_section}) : | {self.attendance_stat} | Student ID: {self.student_id}"
