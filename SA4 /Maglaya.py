@@ -30,10 +30,5 @@ class Attendance:
             return True
         return False
         
-        if student is not None:
-            self.attendance.remove(student)
-            return True
-        return False
-
     def count(self):
         return f"Student count: {len(self.attendance)}"
