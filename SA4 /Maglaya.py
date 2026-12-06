@@ -25,12 +25,10 @@ class Attendance:
 
     def removeByID(self,student_id):
        student = self.getByID(student_id)
-
-    if student is not None:
-        self.attendance.remove(student)
-        return True
-
-    return False
+        if student is not None:
+            self.attendance.remove(student)
+            return True
+        return False
         
         if student is not None:
             self.attendance.remove(student)
